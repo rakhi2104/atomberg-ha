@@ -13,6 +13,7 @@ from homeassistant.helpers.device_registry import format_mac
 
 from .api import AtombergCloudAPI
 from .const import CONF_USE_CLOUD_CONTROL, UNKNOWN_SERIES
+from .led_levels import supports_discrete_led_levels
 
 _LOGGER = getLogger(__name__)
 
@@ -79,6 +80,11 @@ class AtombergDevice:
     def supports_color_effect(self):
         """Check whether device supports color modes."""
         return self._series in SUPPORTED_COLOR_EFFECT_SERIES
+
+    @property
+    def supports_discrete_led_levels(self) -> bool:
+        """Check whether device has OFF, Medium, and High LED stages."""
+        return supports_discrete_led_levels(self._series, self._model)
 
     @property
     def state(self) -> dict[str, Any]:
@@ -217,10 +223,11 @@ class AtombergDevice:
         if not set(cmd.keys()).issubset(supported_cmds):
             raise ValueError(f"Supported commands are: {', '.join(supported_cmds)}")
 
-        if len(cmd) > 1 and ATTR_LED in cmd:
-            del cmd[ATTR_LED]
+        outbound_cmd = dict(cmd)
+        if len(outbound_cmd) > 1 and ATTR_LED in outbound_cmd:
+            del outbound_cmd[ATTR_LED]
 
-        if await self._async_send_command(cmd):
+        if await self._async_send_command(outbound_cmd):
             _LOGGER.debug("%s: Light command executed successfully.", self.name)
             self.update_state(cmd)
 

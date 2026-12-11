@@ -65,6 +65,14 @@ This integration supports three control methods. You choose which one to use dur
 
 Uses the Atomberg cloud APIs for fan control. Requires an `api_key` and `refresh_token` from the [Atomberg Developer Portal](https://developer.atomberg-iot.com/#overview). Provides full two-way state feedback (speed, power, light, etc.).
 
+#### Renesa Elite Moonbeam LED
+
+Renesa Elite fans expose an additional **LED level** select with the three
+hardware-supported stages: **OFF**, **Medium**, and **High**. The normal Home
+Assistant light entity remains available; brightness requests are snapped to
+Medium (the fan's lower 10% command) or High (100%) so dashboards and
+automations cannot leave the fan in an unsupported intermediate state.
+
 ### Local UDP Control (no cloud)
 
 Controls fans directly over your LAN. No `api_key` / `refresh_token` needed. Keeps working during Atomberg cloud outages.

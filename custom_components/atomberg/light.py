@@ -27,6 +27,7 @@ from .device import (
     AtombergDevice,
 )
 from .entity import AtombergEntity, platform_async_setup_entry
+from .led_levels import quantize_discrete_led_brightness
 
 _LOGGER = getLogger(__name__)
 
@@ -100,9 +101,14 @@ class AtombergFanLightEntity(AtombergEntity, LightEntity):
         """Turn on entity."""
         cmd = {ATTR_LED: True}
         if brightness := kwargs.get(ATTR_BRIGHTNESS):
-            cmd[ATTR_BRIGHTNESS] = round(
+            device_brightness = round(
                 scale_to_ranged_value((1, 255), LED_BRIGHTNESS_SCALE, brightness)
             )
+            if self._device.supports_discrete_led_levels:
+                device_brightness = quantize_discrete_led_brightness(
+                    device_brightness
+                )
+            cmd[ATTR_BRIGHTNESS] = device_brightness
 
         if effect := kwargs.get(ATTR_EFFECT):
             cmd[ATTR_LIGHT_MODE] = FAN_LED_EFFECTS[effect]
