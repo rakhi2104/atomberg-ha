@@ -28,6 +28,7 @@ from .udp_listener import DISCOVERY_CALLBACK_KEY, UDPListener
 _LOGGER = logging.getLogger(__name__)
 
 CLOUD_PLATFORMS: list[Platform] = [
+    Platform.BUTTON,
     Platform.FAN,
     Platform.SWITCH,
     Platform.LIGHT,
@@ -41,6 +42,7 @@ IR_PLATFORMS: list[Platform] = [
 ]
 
 LOCAL_UDP_PLATFORMS: list[Platform] = [
+    Platform.BUTTON,
     Platform.FAN,
     Platform.SWITCH,
     Platform.LIGHT,

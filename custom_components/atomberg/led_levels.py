@@ -48,16 +48,3 @@ def quantize_discrete_led_brightness(brightness: int) -> int:
         if brightness < LED_BRIGHTNESS_MIDPOINT
         else LED_BRIGHTNESS_HIGH
     )
-
-
-def led_level_from_state(is_on: bool, brightness: int | None) -> LedLevel:
-    """Map a fan state payload to an OFF, Medium, or High level."""
-    if not is_on:
-        return LedLevel.OFF
-    if brightness is None:
-        return LedLevel.HIGH
-    return (
-        LedLevel.MEDIUM
-        if brightness < LED_BRIGHTNESS_MIDPOINT
-        else LedLevel.HIGH
-    )

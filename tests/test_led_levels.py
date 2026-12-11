@@ -19,7 +19,7 @@ SPEC.loader.exec_module(led_levels)
 class DiscreteLedLevelTests(unittest.TestCase):
     """Validate Renesa Elite LED capability and stage mapping."""
 
-    def test_exposes_requested_select_options_and_commands(self) -> None:
+    def test_exposes_requested_button_labels_and_commands(self) -> None:
         """Expose the requested labels with the two fan brightness commands."""
         assert [level.value for level in led_levels.LedLevel] == [
             "OFF",
@@ -53,25 +53,6 @@ class DiscreteLedLevelTests(unittest.TestCase):
                 continue
             msg = f"Expected ValueError for brightness {value}"
             raise AssertionError(msg)
-
-    def test_maps_device_state_to_three_levels(self) -> None:
-        """Map device LED state to the three select options."""
-        assert (
-            led_levels.led_level_from_state(False, 100)
-            == led_levels.LedLevel.OFF
-        )
-        assert (
-            led_levels.led_level_from_state(True, 10)
-            == led_levels.LedLevel.MEDIUM
-        )
-        assert (
-            led_levels.led_level_from_state(True, 100)
-            == led_levels.LedLevel.HIGH
-        )
-        assert (
-            led_levels.led_level_from_state(True, None)
-            == led_levels.LedLevel.HIGH
-        )
 
 
 if __name__ == "__main__":

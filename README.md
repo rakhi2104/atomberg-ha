@@ -67,11 +67,11 @@ Uses the Atomberg cloud APIs for fan control. Requires an `api_key` and `refresh
 
 #### Renesa Elite Moonbeam LED
 
-Renesa Elite fans expose an additional **LED level** select with the three
-hardware-supported stages: **OFF**, **Medium**, and **High**. The normal Home
-Assistant light entity remains available; brightness requests are snapped to
-Medium (the fan's lower 10% command) or High (100%) so dashboards and
-automations cannot leave the fan in an unsupported intermediate state.
+Renesa Elite fans expose three accessible LED buttons for the
+hardware-supported stages: **LED OFF**, **LED Medium**, and **LED High**. The
+normal Home Assistant light entity remains available; brightness requests are
+snapped to Medium (the fan's lower 10% command) or High (100%) so dashboards
+and automations cannot leave the fan in an unsupported intermediate state.
 
 ### Local UDP Control (no cloud)
 
